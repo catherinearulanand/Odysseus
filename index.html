@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odysseus — Smart Classroom System</title>
+  <meta name="description" content="Odysseus Smart Classroom System — Modern Academic Scheduling with Extended Left Panel & Faculty Initials.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- =================================================================------- -->
+  <!-- SCREEN 1: LANDING PAGE                                                   -->
+  <!-- =================================================================------- -->
+  <div id="screen-landing" class="app-screen active">
+    <div class="landing-hero">
+      <div class="landing-wordmark">Odysseus</div>
+      <p class="landing-subtitle">Smart Classroom System — Next-Gen Academic Scheduling & Capacity Optimization Engine</p>
+
+      <div class="role-select-box">
+        <div class="role-option-card">
+          <button type="button" class="btn btn-dark-primary" id="btn-enter-student">
+            Enter as Student &rarr;
+          </button>
+          <span class="caption" style="color: #FFFFFF; font-weight: 600;">Student Portal</span>
+        </div>
+
+        <div class="role-option-card">
+          <button type="button" class="btn btn-dark-disabled" id="btn-enter-teacher" disabled aria-disabled="true">
+            Teacher Portal
+          </button>
+          <span class="caption" style="color: var(--color-slate);">Coming Soon (Stub)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =================================================================------- -->
+  <!-- SCREEN 2: STUDENT SIGN-IN PAGE                                           -->
+  <!-- =================================================================------- -->
+  <div id="screen-signin" class="app-screen">
+    <div class="signin-wrapper">
+      <div class="signin-header-wordmark">Odysseus</div>
+      
+      <div class="signin-card slide-up-card">
+        <h1 style="font-size: 1.75rem; margin-bottom: 6px;">Student Sign-In</h1>
+        <p style="font-size: var(--font-size-body-small); color: var(--color-slate); margin-bottom: 24px;">Enter institutional credentials to access the credit-based timetable engine.</p>
+
+        <form id="signin-form" onsubmit="event.preventDefault(); window.OdysseusApp.handleSignIn();">
+          <div class="form-group" style="text-align: left; margin-bottom: 16px;">
+            <label for="signin-email" style="display: block; font-weight: 600; margin-bottom: 6px;">Institutional Email:</label>
+            <input type="email" id="signin-email" value="alex.vance@university.edu" required>
+          </div>
+
+          <div class="form-group" style="text-align: left; margin-bottom: 20px;">
+            <label for="signin-password" style="display: block; font-weight: 600; margin-bottom: 6px;">Password:</label>
+            <input type="password" id="signin-password" value="••••••••••••" required>
+          </div>
+
+          <button type="submit" class="btn btn-dark-primary" style="width: 100%;">
+            Sign In to Odysseus &rarr;
+          </button>
+        </form>
+
+        <div style="margin: 20px 0; color: var(--color-slate); font-size: var(--font-size-caption);">
+          — OR —
+        </div>
+
+        <button type="button" class="btn btn-secondary" style="width: 100%;" id="btn-google-sso" onclick="window.OdysseusApp.handleSignIn();">
+          Continue with Institutional Google Account
+        </button>
+
+        <div style="margin-top: 24px;">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="window.OdysseusApp.navigateTo('landing');">
+            &larr; Back to Landing Page
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =================================================================------- -->
+  <!-- SCREEN 3: MAIN APPLICATION WORKSPACE                                     -->
+  <!-- =================================================================------- -->
+  <div id="screen-main" class="app-screen">
+    
+    <!-- Top Sticky Prominent Large Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div style="display: flex; align-items: center; gap: 20px;">
+          <div class="brand-pinned-wordmark">Odysseus</div>
+          <span style="font-size: 0.9rem; color: var(--color-slate); font-weight: 500;">Smart Classroom System</span>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 20px;">
+          <div style="text-align: right; font-size: var(--font-size-body-small);">
+            <strong style="color: #FFFFFF; display: block;" id="user-display-name">Alex Vance</strong>
+            <span style="color: var(--color-slate);" id="user-display-dept">CS Year 3 • Credit-Based Path</span>
+          </div>
+
+          <button type="button" class="btn btn-ghost btn-sm" onclick="window.OdysseusApp.navigateTo('landing');">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode Navigation Bar -->
+      <nav class="nav-container">
+        <ul class="nav-tabs" role="tablist">
+          <li>
+            <button type="button" class="nav-link active" id="tab-credit" data-target="view-credit" role="tab">
+              Credit-Based Timetable (2-Pane)
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" id="tab-syllabus" data-target="view-syllabus" role="tab">
+              Syllabus Setting (Non-Credit)
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" id="tab-admin" data-target="view-admin" role="tab">
+              Admin & Facilities
+            </button>
+          </li>
+        </ul>
+
+        <div>
+          <button type="button" class="btn btn-dark-primary btn-sm" onclick="window.print();">
+            Print Schedule
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="main-wrapper">
+
+      <!-- VIEW 1: CREDIT-BASED TIMETABLE (2-PANE LAYOUT) -->
+      <section id="view-credit" class="view-section active">
+        
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px;">
+          <div>
+            <h1>Credit-Based Slot Assignment</h1>
+            <p style="color: var(--color-slate); margin-top: 4px;">Click a day tab on the left (or grid cell on right) to filter faculty available for that specific day.</p>
+          </div>
+
+          <button type="button" class="btn btn-dark-primary" id="btn-submit-timetable" onclick="window.OdysseusApp.submitTimetable();">
+            Submit & Finalize Timetable
+          </button>
+        </div>
+
+        <!-- 2-Pane Layout Structure (Extended 480px Left Panel) -->
+        <div class="pane-layout">
+          
+          <!-- LEFT PANE: EXTENDED 480px TEACHER GRADIENT CARDS WITH DAY SELECTOR -->
+          <div class="pane-left slide-up-card">
+            <h3 style="margin-bottom: 8px;">Available Faculty & Slots</h3>
+            
+            <!-- DAY SELECTOR TABS -->
+            <div class="day-selector-bar" id="day-selector-tabs">
+              <button type="button" class="day-tab-btn active" data-day="Monday" onclick="window.OdysseusApp.selectFilterDay('Monday');">Mon</button>
+              <button type="button" class="day-tab-btn" data-day="Tuesday" onclick="window.OdysseusApp.selectFilterDay('Tuesday');">Tue</button>
+              <button type="button" class="day-tab-btn" data-day="Wednesday" onclick="window.OdysseusApp.selectFilterDay('Wednesday');">Wed</button>
+              <button type="button" class="day-tab-btn" data-day="Thursday" onclick="window.OdysseusApp.selectFilterDay('Thursday');">Thu</button>
+              <button type="button" class="day-tab-btn" data-day="Friday" onclick="window.OdysseusApp.selectFilterDay('Friday');">Fri</button>
+            </div>
+
+            <p class="caption" id="left-pane-status-text" style="margin-bottom: 16px;">Showing available faculty for <strong>Monday</strong>.</p>
+
+            <div class="teacher-gradient-list" id="teacher-gradient-list">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+
+          <!-- RIGHT PANE: TIMETABLE GRID WITH FACULTY INITIALS -->
+          <div class="pane-right slide-up-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <h3 style="margin: 0;">Weekly Timetable Grid</h3>
+              <span class="caption" id="active-slot-prompt" style="color: var(--color-slate);">Click any cell to assign faculty.</span>
+            </div>
+
+            <div class="timetable-container">
+              <table class="timetable-grid" id="credit-timetable-table">
+                <thead>
+                  <tr>
+                    <th class="time-col">Time Slot</th>
+                    <th id="th-Monday" onclick="window.OdysseusApp.selectFilterDay('Monday');">Monday</th>
+                    <th id="th-Tuesday" onclick="window.OdysseusApp.selectFilterDay('Tuesday');">Tuesday</th>
+                    <th id="th-Wednesday" onclick="window.OdysseusApp.selectFilterDay('Wednesday');">Wednesday</th>
+                    <th id="th-Thursday" onclick="window.OdysseusApp.selectFilterDay('Thursday');">Thursday</th>
+                    <th id="th-Friday" onclick="window.OdysseusApp.selectFilterDay('Friday');">Friday</th>
+                  </tr>
+                </thead>
+                <tbody id="credit-timetable-body">
+                  <!-- Rendered dynamically by app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- VIEW 2: SYLLABUS SETTING (NON-CREDIT PATH) -->
+      <section id="view-syllabus" class="view-section" style="display: none;">
+        <div class="light-content-card slide-up-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--color-border); padding-bottom: 16px; margin-bottom: 20px;">
+            <div>
+              <h1>Non-Credit Syllabus Setting</h1>
+              <p style="color: var(--color-slate); margin-top: 4px;">40-Hour per week curriculum distribution, topic sequencing, and prerequisite management.</p>
+            </div>
+            <button type="button" class="btn btn-dark-primary" onclick="window.OdysseusApp.openAddModuleModal();">
+              + Add Syllabus Topic
+            </button>
+          </div>
+
+          <div class="form-group" style="max-width: 400px; margin-bottom: 24px; text-align: left;">
+            <label for="syllabus-course-select" style="display: block; font-weight: 600; margin-bottom: 6px;">Select Course Syllabus:</label>
+            <select id="syllabus-course-select" onchange="window.OdysseusApp.renderSyllabusView();">
+              <option value="CS101">CS101 — Data Structures & Memory Layouts</option>
+              <option value="CS202">CS202 — Advanced Algorithms & Complexity</option>
+              <option value="EE101">EE101 — Digital Systems & Logic Optimization</option>
+              <option value="MATH301">MATH301 — Linear Algebra & Vector Spaces</option>
+            </select>
+          </div>
+
+          <div class="syllabus-sequence-list" id="syllabus-sequence-container">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: ADMIN & FACILITIES -->
+      <section id="view-admin" class="view-section" style="display: none;">
+        <div class="light-content-card slide-up-card">
+          <h1 style="margin-bottom: 8px;">Admin Facilities & Room Allocations</h1>
+          <p style="color: var(--color-slate); margin-bottom: 24px;">Classroom capacity tracking, equipment inventory, and automated conflict resolver engine.</p>
+
+          <div class="stat-summary-grid">
+            <div class="stat-box">
+              <div class="caption" style="color: var(--color-slate);">Total Classrooms</div>
+              <div class="stat-number">4</div>
+              <small style="color: var(--color-slate);">Active facilities</small>
+            </div>
+            <div class="stat-box">
+              <div class="caption" style="color: var(--color-slate);">Preference Match</div>
+              <div class="stat-number">94.2%</div>
+              <small style="color: var(--color-slate);">Based on current bookings &amp; previous trends</small>
+            </div>
+            <div class="stat-box">
+              <div class="caption" style="color: var(--color-slate);">Seat Capacity</div>
+              <div class="stat-number">65</div>
+              <small style="color: var(--color-slate);">Max seats per slot</small>
+            </div>
+            <div class="stat-box">
+              <div class="caption" style="color: var(--color-slate);">Schedule Conflicts</div>
+              <div class="stat-number">0</div>
+              <small style="color: var(--color-slate);">Zero collisions</small>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 12px;">
+            <button type="button" class="btn btn-dark-primary" onclick="window.OdysseusApp.showToast('Conflict Resolver scanned all 25 slots: ZERO collisions detected.');">
+              Run Auto-Scheduler Audit
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="window.OdysseusApp.resetAllData();">
+              Reset System Data
+            </button>
+          </div>
+        </div>
+      </section>
+
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <div><strong>Odysseus</strong> — Smart Classroom System v5.0</div>
+        <div>Sleek Montserrat Typography • Extended Left Panel • Faculty Initials Table View</div>
+      </div>
+    </footer>
+
+  </div>
+
+
+  <!-- Global Modal Dialog -->
+  <div id="app-modal-overlay" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog slide-up-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal Title</h2>
+        <button type="button" class="modal-close" onclick="window.OdysseusApp.closeModal();">&times;</button>
+      </div>
+      <div id="modal-body" style="color: var(--color-charcoal);">
+        <!-- Content inserted dynamically -->
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--color-border);">
+        <button type="button" class="btn btn-secondary" onclick="window.OdysseusApp.closeModal();">Cancel</button>
+        <button type="button" class="btn btn-dark-primary" id="modal-submit-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
